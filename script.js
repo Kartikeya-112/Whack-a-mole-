@@ -80,8 +80,8 @@ function peekBear() {
 
 // function to clear the game variables and end
 function endGame(){
-    clearInterval(countdownInterval);
-    clearInterval(peekBearInterval);
+    clearTimeout(countdownInterval);//UPDATED CLEARINTERVAL TO CLEARTIMEOUT
+    clearTimeout(peekBearInterval);//UPDATED CLEARINTERVAL TO CLEARTIMEOUT
     countdownEl.style.display = "none";
     countdownEl.textContent = `Your game will end in ${gameDuration} seconds or after three miss.`;
     gameOverEl.style.display = "block";
@@ -94,7 +94,7 @@ function endGame(){
 // function for whack event(what happens after clicking)
 function whack(event){
     if(gameRunning){
-        clearInterval(missTimerInterval);
+        clearTimeout(missTimerInterval);//UPDATED CLEARINTERVAL TO CLEARTIMEOUT
         const holeEl = event.target;
         if(holeEl.classList.contains("bearEmoji")){
             holeEl.classList.remove("bearEmoji");
